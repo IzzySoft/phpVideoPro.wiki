@@ -152,11 +152,154 @@ The other navigation elements are self explaining: Arrows to move one page forwa
 A last word on the translations: Terms which are exactly the same in your target language as they are in the fallback-language (English) you must not translate - they will be taken from there. By not translating them you keep the database smaller and thus faster - and the application needs to load less data, which again speeds it up.
 
 
-
 ### ManageTechData
+[![Manage Categories](https://i.imgur.com/ztI1Xwpm.png)](https://i.imgur.com/ztI1Xwp.png)
+[![Manage technical data for movies](https://i.imgur.com/q0Gv4WPm.png)](https://i.imgur.com/q0Gv4WP.png)
+[![Manage media types](https://i.imgur.com/OWjvl07m.png)](https://i.imgur.com/OWjvl07.png)
+[![Manage printers](https://i.imgur.com/gMIbJzZm.png)](https://i.imgur.com/gMIbJzZ.png)  
+<sup>Manage categories, technical movie data, media types and printer settings</sup>
+
+#### Categories
+To manage available categories, select _Administrate Categories_ from the _Admin_ menu. This will present you a list of known categories as shown in the screenshot. For each categorie you can modify the handle (which you normally should not do) as well as its name (which is better done via the [Translation Management](#translationmanagement). If the category is currently not used, you can make it invisible (i.e. it is not shown in the list when editing a movie entry).
+
+It is also possible to delete a category. If there are movies referring to the category you intend to delete, you will get an information telling you how many movies are doing so - and the category will not be deleted. For now, you will first have to check up those movies and unassign the category before you can delete it. To identify the movies in question, you can use the [MovieSearch](UserManual#moviesearch) function.
+
+The last row in this table contains an empty set. This is intended to (optionally) add a new category to the list.
+
+#### Movie Technical Data
+Selecting _Edit Movie technical data_ from the _Admin_ menu brings you to this screen. Here you can setup technical details to be associated with your movies, like screen, color and audio formats, as well as languages you want to be presented to chose from for the audio and subtitle tracks and available media types you use to store your movies on.
+
+Nothing can be directly edited on that screen - but using the trashcan icon, you can directly delete single items. To modify existing sets, just click on theedit icon - or click the _Add entry_ link to add a new set. The opening page lets you define a name and a short name to be associated.
+
+Clicking on the link named _Edit availibity of languages for audio and subtitle_ will present you with a table of all languages. Here you can neither delete nor add a language - but you can define whether it should be displayed for audio resp. subtitle when editing a movie entry. You should for sure limit the amount of entries enabled - the larger their number, the harder they are to select for the resp. track (and the shorter the easier).
+
+#### Media types
+Here you can define more details to the media types setup in the previous section. You reach this screen via the _Admin_ menus _Edit Disk Types_ item. Consider a disk type to be a "more specific media type": So e.g. a VCD can be rewritable (or not), and even this in different formats (+R,+RW,-R,-RW). Similar things apply to DVDs (writable, rewritable, Dual Layer). Moreover they can have different sizes, and support different features (Long play modi for VHS tapes, Region codes for DVDs) - all this is to be defined here. Later on, when editing your movie entries, you can select from these entries to specify very precisely.
+
+You already know the trashcan icon and what it is for: Clicking on it removes the associated entry - after making sure you really want to do so. The empty line at the end of the table again is for adding a new entry.
+
+#### Printers
+Via _Admin › Edit Printers_ you find the page described here. This is not about installing and configuring drivers, since phpVideoPro is not accessing the printers itself - but rather generates PostScript code to be printed. But in order to position the labels correctly on the corresponding sheets, it needs to know the borders the printer uses. This is what you configure on thispage.
+
+Names are hollow words here, so if you find another printer configured here having the values already set correctly, feel free to modify the name to reflect that fact. Otherwise you have to find out the correct values, maybe by trial-and-error: Simply print a logo on normal paper (which is as thin as possible), and put the result on top of a sheet to see whether it overlaps correctly, scale the difference, and adjust the values here correspondingly. Once there is no longer a difference, your printer is configured correctly with phpVideoPro.
+
 
 ### ManagePSLabels
+The PSLabel templates are used for the label printing and organized in LabelPacks. To manage them, select _Edit PSLabel Templates_ from the _Admin_ menu. The page this will lead you to (see screenshot) will give you an overview on LabelPacks installed and, after clicking the _Check for Updates_ link at the end of the table, also about updates as well as new/additional LabelPacks available on the projects server.
+
+Moreover it lets you perform some actions on each LabelPack: Display information (including a "contact sheet" image to see how the contained labels look like), edit the contents, and install/deinstall the LabelPack.
+
+[![Edit LabelPacks](https://i.imgur.com/aDljni5m.png)](https://i.imgur.com/aDljni5.png)
+[![Edit PSLabel templates](https://i.imgur.com/w65Y20om.png)](https://i.imgur.com/w65Y20o.png)
+[![Install/Remove LabelPacks](https://i.imgur.com/rjeKvsbm.png)](https://i.imgur.com/rjeKvsb.png)  
+<sup>Edit LabelPacks and PSLabel templates, install or remove LabelPacks</sup>
+
+#### Edit LabelPack contents
+Clicking on the edit icon next to a LabelPack on the screen shown with previous paragraph, you can view (and modify) the contents of that pack - i.e. the single templates. Again you can use the trashcan to delete a template you don't like, or click the edit icon to show/modify details as name, size and type. The files used you will only need to edit when creating your own LabelPack - same applies to the sizes.
+
+Adding new entries is not intended here. Creating LabelPacks is described in the integrated help system of the application.
+
+#### (De)Install LabelPacks
+Clicking the actions icon on the main screen will open a new window, which will display available actions for the selected LanguagePack. Which options are available depends on your setup and whether the selected LabelPack is already installed. There will be always an option to download the latest available revision. If you already downloaded the pack and unpacked it into the `pslabels/` subdirectory of your _phpVideoPro_ installation, you will also be able to install that revision (i.e. to register its files with the database). If the LabelPack was already installed, you will also find the option to uninstall it (i.e. unregister from the database).
+
+If the `pslabels/` directory is writable for the web server, there will be two more options: You can download the LabelPack directly to your server and have it installed automatically, plus, you can deinstall (unregister) it and have the application also deleting the files belonging to the LabelPack.
+
 
 ### AdminConfiguration
+This is where you configure the application defaults for new users, as well as the settings not to be changed by "normal" users: Selecting the item _Configuration_ from the _Admin_ menu brings you here.
+
+[![Configuration screen](https://i.imgur.com/mxL3LK4m.png)](https://i.imgur.com/mxL3LK4.png)  
+<sup>Configuration screen in admin mode</sup>
+
+The configuration screen consists of multiple sections - all available options are grouped by the area they belong to. At the right end of each section header you find a small help icon: A click on it will open a new window explaining what is to be configured here (context help). To give you a raw idea about the flexibility of _phpVideoPro_ in terms of configuration, here comes an overview - for the details, please refer to the help pages just mentioned:
+
+ * *Language Settings:* Install/Update/Remove translations, and select the default language for the application
+ * *Movies and Media:* Set defaults for the sound and video formats used, as well as details for your media
+ * *Cookies:* Cookie details as whether to use them plus their expiry time, and session timeouts
+ * *IMDB:* Detailed setup for retrieving movie data from the IMDB sites, as site(s) to use, cache settings, and what data to use by default
+ * *User Backups:* If and how "normal users" may maintain backups of their own data
+ * *General:* Settings not fitting in any other category, as printer settings, HTML header settings, template settings, etc.
+
+#### Language Settings
+_phpVideoPro_ already comes with support for different languages. But the corresponding data (with the exception of English) will not be automatically installed into the database, but are provided as `*.sql` files in the `setup/` directory. So it is the task of the administrator to decide which language(s) should be available in the application, and which should be used by default.
+
+Not all localizations are complete. The developer himself keeps track of the English and German ones, so these should usually be up-to-date. If someone decides for an "incomplete" localization, missing terms will be substituted from the English file.
+
+In this section you find the following settings:
+
+| **Setting** | **Comment** |
+|-----------|-----------|
+|*Scan for new language files*|Tells phpVideoPro to check the `setup/` directory for new language files available, and to update their availability in the database|
+|*Install additional language*|Makes this language/localization available to the users. The drop-down box only shows the languages marked available in the database, so you might need to check the previous entry first.|
+|*Refresh language*|Especially interesting after an update (where it is performed automatically for the English language), or when you've got an updated language file from other sources. For the here selected language, first all translations will be purged from the database, and then replaced by the terms from the corresponding file.|
+|*Delete language*|Removes all corresponding localizations from the translation table.|
+|*Primary language*|This language will be set as _Default_ for "new visitors" - they of course can change this for their sessions then.|
+
+#### Movies and Media
+You are right if you now expect settings concerning movies and media. In the following table, the _User_ column specifies whether a setting can be overridden on the users preferences page:
+
+| **Setting** | **Comment** | **User** |
+|-----------|-----------|--------|
+|*Editable Media*|Being a relict of past times, this was intended to be used for remaining free space on VHS tapes.|No|
+|*Remove empty media*|Another relict: When you "deleted" the last movie from a tape, you probably wanted to reuse the tape. Today this usually means you gave away the medium, and thus want to activate this function.|No|
+|*Default for Label Info*|When talking about relicts... To also make use of the last few meters of your tapes, you might have decided to record some video clips from MTV. But including them on the tape label would render that unusable. That's why one may decide to not include certain records here. But today, I'd recommend to enable this feature.|Yes|
+|*Default Sound format*|Here preferences may differ: recordings from TV are still mostly in Stereo, while bought DVDs are more likely to use Dolby 5.1. Preselecting the right format may ease data collection later on.|Yes|
+|*Default Color format*|The same - just that here _Color_ will be the right selection in almost all cases - except for fans collecting only ancient movies…|Yes|
+|*Default Screen format*|Today mostly 16:9 - you don't even get notebooks with other screens…|Yes|
+|*Default Video norm*|Country specific. Except for the US (_NTSC_), you probably will chose _PAL_ here.|Yes|
+|*Default Audio language*|The most expected audio language for new records.|Yes|
+
+#### Cookies
+| **Setting** | **Comment** |
+|-----------|-----------|
+|*Enable Cookies*|Shall phpVideoPro use cookies to safe user preferences? If this is deactivated, they will be stored in the database instead.|
+|*Lifetime*|How long cookies shall be valid (they will be removed once they become invalid). _Session_ is a special case where they are removed as soon as the user closes the browser.|
+|*Inaktivity Timeout*|A security setting: If some logged-in user is inactive for a longer interval, the session will be invalidated and the user needs to login again.|
+
+#### IMDB
+The IMDB settings only have an effect if the IMDB API is installed along. The "User" column again tells whether a setting can be overridden by user preferences:
+
+| **Setting** | **Comment** | **User** |
+|-----------|-----------|--------|
+|*IMDB Site*|There are a couple of localized IMDB Sites around, offering the advantage to search for the localized movie title. Chose the best matching one here.|Yes|
+|*Alternative IMDB Site*|Disadvantage of the localized sites is they only localized the interface (not the content), which makes it hard to parse by the API. The added value of teaching the API all those localizations does not at all correspond to the work needed for that - so the API instead requires an English site for this, which is to be specified here.|Yes|
+|*MoviePilot Site to use*|[MoviePilot](http://www.moviepilot.com/) offers an alternative to the [IMDB](https://www.imdb.com/) sites mentioned above, with two big advantages: a well supported API to its data, and content only bound by the [Creative Commons](http://en.wikipedia.de/wiki/Creative_Commons) license. Using it instead of IMDB keeps you free from eventual licensing trouble - but you can also use it in conjunction with it, as will be shown below. Content is served in multiple languages - by chosing a site here, you decide for its language. Access to the Moviepilot API requires the second generation of IMDBPHP to be available in your servers PHP `include_path`. **NOTE:** Support for MoviePilot is gone as access is no longer granted.|Yes|
+|*Fallback for content missing at MoviePilot*|As the site and its service is much younger, it cannot (yet) compete with the amount of data served at the IMDB. This not only concerns the amount of movies, but also available fields. The former issue will be discussed below - but for the latter the API allows you to complement those data from the IMDB. However, it's fully up to you if and to what degree you want this done: switch it off completely with the `NO_ACCESS` level, limit it to "uncritical" data (such as parental guide ages) using `BASIC_ACCESS` - or even get as much as possible with `FULL_ACCESS`.|Yes|
+|*MoviePilot API-key*|Using the Moviepilot API requires an API key, which can be specified in the IMDBPHP2 config or here. If defined in both places, the latter has precedence. A key can be ordered free at charge from api(at)moviepilot(dot)de - and its purpose is not to collect user data, but to protect the servers from apps going nuts (and in case inform their owners).|No|
+|*Which movie site to use*|With IMDB being most complete (but having possible copyright threads), and Moviepilot serving CC content (but not being that complete) - you've got the choice. Either you decide for one of them - or you combine both. In the latter case, _phpVideoPro_ first tries to get movie information from Moviepilot - and then adds up information from IMDB. Other than with above mentioned fallback, if a movie is not listed at Moviepilot you will at get all information from IMDB (if it was found there).|Yes|
+|*Data to transfer*|Default for the Checkboxes on the IMDB Search result page|Yes|
+|*AutoClose search window*|When the data has been transfered to the main window, the search window is no longer needed but can be closed. Disabling that is only needed for debugging purposes.|Yes|
+|*Enable IMDB Cache*|A Cache is only useful if the same data are retrieved more than one time. If the installation targets a single user, this usually is not the case. But if you have multiple users, it can speed up things a lot.|No|
+|*Purge IMDB Cache*|How long to keep data cached. Older files then will be automatically removed when the cache is accessed.|No|
+|*Cache directory*|If caching is enabled, the files will be stored at this place - and the web server process requires read and write permission to the specified directory.|No|
+|*Use Cache for new requests*|Well, that's what the cache is for, right? Everything else is for debugging and test purposes.|No|
+
+#### User Backups
+_phpVideoPro_ includes an own backup mechanism (as described for the admins interface in chapter [Backups](#Backups) separately). But since v0.9.5, not only the admin can manage backups - in a restricted way, the users also can do this for their own data, if the configuration permits. The corresponding items then appear in the _Edit_ menu:
+
+| **Setting** | **Comment** |
+|-----------|-----------|
+|*Download Backups*|Permit "normal users" to download backups of their own records. To do so, they additionally require the _Browse_ permission.|
+|*Create on the Server*|Permit "normal users" to store backups of their own records in the servers configured backup directory. Additionally to the _Browse_ permission for the user, the backup directory (configured in the `inc/config.inc` file) must be read- and writable by the web server process.|
+|*Restore Backups*|To restore the records of their own backup files (which also can be created by the admin, but must be stored in the configured backup directory) the user additionally requires the permissions to browse, add, and delete records.|
+|*Backup Count*|How many backup files per user should be kept on the server. If this amount has been reached, the oldest backup file will be deleted on the next backup attempt made by the user. It will however not be checked when the admin creates that backup via the admin backup page.|
+
+#### General
+This section contains everything not fitting in the other places. The "User" column again shows whether a setting can be overridden by user preferences:
+
+| **Setting** | **Comment** | **User** |
+|-----------|-----------|--------|
+|*Template Set*|To adjust the look-and-feel, phpVideoPro offers different template sets (see also [CustomizingManual](./CustomizingManual/CreateTemplateSet) for the creation of your own template sets). Here you define the default for new visitors/users.|Yes|
+|*Editor*|For text areas (especially the comments on movies) a WYSIWYG editor can be used. One man's meat is another man's poison, so you can define whether it shall be used by default, or just on demand.|Yes|
+|*Bubble-Help*|Display some hints when the mouse is moved over certain places. Again a two-edged sword, so we leave it to you to enable it or not.|Yes|
+|*Printer*|Refers to the PostScript output for labels (see also [Printing](./UserManual/Printing) in the UserManual, or [PSLabel Management](#ManagePSLabels) in the administrators manual). In order to place them accurately, we need to know the printers borders. If your printer is not listed here, first try one of the others. If you find no matching printer, you have to create a new entry (see the corresponding item in the admin menu).|Yes|
+|*Browser/Proxy Cache*|Here you can define whether phpVideoPros pages may be cached by browsers/proxies. Dynamic pages (like these) tend to change, so if you are just reworking all your entries, better forbid them to be cached until you're done.|No|
+|*HTTP Authentication*|This is only interesting for integration of phpVideoPro into a site already is protected by _HTTP Basic Auth_. phpVideoPro then tries to use that realm, which requires the user information to be the same on both ends: Changing the password on one end thus requires it to be changed on the other end as well. If you don't need this functionality, disable it.|No|
+|*Display limit*|Limit displayed lists to this number of entries. If you got many records, you will praise me for this :) Of course you can skip through the pages to see all entries.|Yes|
+|*Lines per page*|Other than the previous point, this refers to the page breaks for ASCII lists to be printed, as you find them in the _Print_ menu.|Yes|
+|*Date format*|For the date displayed in lists.|Yes|
+|*Site Info*|Here the administrator can affect the title of the browser window: `phpVideoPro vx.x.x @ <site info> [pagename]`|No|
+
 
 ### FilterDefaults
+The filter settings are described in detail in the [UserManual](UserManual#filter). The screen looks exactly the same - only difference is that what the admin sets up is the default pre-setting for new users/visitors and stored into the database, while the users variant is their personal one and usually stored in their cookies.
