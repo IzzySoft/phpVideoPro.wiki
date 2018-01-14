@@ -76,3 +76,51 @@ Starting with v0.9.4, the comments field includes a WYSIWYG editor to help you w
 ![Moving records](https://i.imgur.com/c8fBB3V.png)
 
 Deleting a movie record is obviously done by clicking the _Delete_ button. You will be asked to approve this, though. You also can edit the details again by clicking on the _Edit_ button. And you can even move a record - e.g. when you copied the movie from a VHS tape to DVD, or bought the DVD and threw away the old tape. To do so, simply click on the media number, and you are presented with a form for this task. The first drop-down shows you the highest media numbers recorded so far for each media type, so you can check which would be the next. You probably don't want to change the original number, since this identifies the record to copy/move. Specify the new media type and number, and then click the _Copy_ or _Change_ buttons depending on the intended action.
+
+
+### Printing Labels and Lists
+With _phpVideoPro_ you also can print labels for your media as well as lists of your movies. There are different systems available, as we will show here:
+
+#### PSLabels
+![Printing PS labels](https://i.imgur.com/q58jCFE.png)
+
+The preferred label printing system is based on Postscript. This is not a problem on Linux systems, since the printing engine used there also uses Postscript. However, on Windows computers you need to additionally install Ghostscript to use PSLabels. Since Ghostscript is available for free, this should not be a problem either.
+
+The dialog for printing can be called via the _Labels (PS)_ item of the _Print_ menu. First you have to select the label sheets you are using (there are label sheets available from different vendors, like Memorex or Data Becker, having different designs) and, depending on their design, you will be brought to a form with the corresponding fields (see screenshot).
+
+Here you enter the information for which media you want to print labels. Leaving the number field empty will not print a label on the corresponding position of the sheet. Next to the media information, you have the possibility to select the label template. You have the option to show all available templates, or the templates belonging to a selected [LabelPack](./LabelPacks). Once you selected a template, a preview of the (empty) label will be displayed along, so you can see how it would look like.
+
+#### GDLabels
+Other than the PSLabels, the former variant still integrated with phpVideoPro uses PHPs GD Library to create labels. Development of this engine was already stopped some years ago, but we decided to still have this option in our application for those users who cannot use Postscript. GDLabels are still limited to VHS tapes, since nobody ever provided any labels for other media. You can reach this label system via the _Labels_ item of the _Print_ menu.
+
+#### Lists
+Printing lists uses neither of the two printing engines mentioned above - but rather generates the lists and leaves the printing to another application of your choice. Though it is listed in the _Print_ menu (as item _Lists_), it is not printing them.
+
+Lists can be generated in three different formats: Plain ASCII, HTML and CSV. The latter can be imported to e.g. Excel, OpenOffice Calc or StarCalc and formatted there, as it simply delivers the sorted data as the first option (ASCII) does. The HTML format has its optical enhancements here, and can as well be imported to e.g. StarWriter or Word for (optional formatting enhancements and) printing. Of course you could also print directly from your browser - but this is not that convenient for lists with many pages.
+
+So what lists you can generate? First there are the media lists either sorted by media numbers, alphabetically by movie names, or grouped by categories. Moreover you can print lists of your staff members (either actors, directors or composers) sorted alphabetically, having the associated movies named along.
+
+
+### Filter
+[![Filtering movies](https://i.imgur.com/a5e3EAqm.png)](https://i.imgur.com/a5e3EAq.png)
+
+Using filter is an easy way to limit [lists](#lists) to only display content of interest. Given relatively global criteria (in opposition to relatively precise criteria using the [MovieSearch](#moviesearch)), you can use it to e.g. suppress things you don't want to have in the lists generally when browsing - e.g. "switch off" all your old VHS tapes, or only list your favorite categories by default. As with the [MovieSearch](./UserManual/MovieSearch), selecting multiple criteria will result in only those movies being shown in the list that match all of them. However, no movie record will be skipped using the forward/backward buttons in the detail view.
+
+There are two corresponding entries in the _Filter_ menu: _Unset Filter_ will reset the filter before showing the form, while _Set Filter_ will leave the currently set filter untouched so you can modify them.
+
+
+### MovieSearch
+So your friends are there, and you want to watch a movie. You are known to have a good selection of titles at home, and a well equipped home theater - that's why everybody is here. But which movie you want to watch? Finding the right one is easy with _phpVideoPro!_
+
+[![Search for a movie in your database](https://i.imgur.com/q3Qku35m.png)](https://i.imgur.com/q3Qku35.png)  
+<sup>Search for a movie in your database</sup>
+
+Just click on the search icon in the title bar (or select _MovieSearch_ from the _Edit_ menu) will open the search page - and you have plenty of options. If you already know what movie you want to watch, but don't remember on what medium it is - simply enter the name in the title field. Or you don't know yet - but you know the genre, say you want to watch an action movie: Check the categories you want to list movies for. Or enter your favorite actor or director in the staff field (and select whether you are looking for an actor, director or what). You even can give a range of ratings, or limit the search to a specified media type and/or language. Specifying multiple items will combine them and search for movies matching all the criteria specified.
+
+As a result, you are presented with a [list](#lists) of movies to select from. Check out where the corresponding media is, lean back, and enjoy the evening!
+
+
+### Lists
+[![Browse lists](https://i.imgur.com/siIh95Mm.png)](https://i.imgur.com/siIh95M.png)
+
+The _View_ menu offers different lists to let you browse your collection. You can display it by movie names (see screenshot), by actors, directors or composers. All these lists have at least three things in common: They let you directly jump to movie details by clicking the movies media number, you can go to the first, last, previous and next pages using the arrows at the top and bottom of the list, and they respect the [filter](#filter) you defined. How many entries you will find per page is defined in your [preferences](#userpreferences). Next to the more specific [MovieSearch](#moviesearch), this is a convenient way to browse your ever growing collection.
