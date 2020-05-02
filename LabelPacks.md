@@ -6,7 +6,7 @@ To give you a glance, here are some of the packs:
 
 |*Historical Motives*|*Simple Pictures*|
 |--------------------|-----------------|
-|![](http://projects.izzysoft.de/progs/phpvideopro/images/pvplch_preview.jpg)|![](http://projects.izzysoft.de/progs/phpvideopro/images/pvplcp_preview.jpg)|
+|![](images/pvplch_preview.jpg)|![](images/pvplcp_preview.jpg)|
 |*Simple Colors*|*Desert Motives*|
 |![](http://projects.izzysoft.de/progs/phpvideopro/images/pvplcs_preview.jpg)|![](http://projects.izzysoft.de/progs/phpvideopro/images/pvpldesert_preview.jpg)|
 |*Landscape Motives*|*Mountain Motives*|
