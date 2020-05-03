@@ -6,10 +6,10 @@ To give you a glance, here are some of the packs:
 
 |*Historical Motives*|*Simple Pictures*|
 |--------------------|-----------------|
-|![](images/pvplch_preview.jpg)|![](images/pvplcp_preview.jpg)|
+|![Historical](images/pvplch_preview.jpg)|![SimplePics](images/pvplcp_preview.jpg)|
 |*Simple Colors*|*Desert Motives*|
-|![](http://projects.izzysoft.de/progs/phpvideopro/images/pvplcs_preview.jpg)|![](http://projects.izzysoft.de/progs/phpvideopro/images/pvpldesert_preview.jpg)|
+|![SimpleColors](images/pvplcs_preview.jpg)|![Desert](images/pvpldesert_preview.jpg)|
 |*Landscape Motives*|*Mountain Motives*|
-|![](http://projects.izzysoft.de/progs/phpvideopro/images/pvpllandscape_preview.jpg)|![](http://projects.izzysoft.de/progs/phpvideopro/images/pvplmounts_preview.jpg)|
+|![Landscape](images/pvpllandscape_preview.jpg)|![Mountains](images/pvplmounts_preview.jpg)|
 |*Solar System Motives*|*The original VHS tape templates*|
-|![](http://projects.izzysoft.de/progs/phpvideopro/images/pvplsolsys_preview.jpg)|![](http://projects.izzysoft.de/progs/phpvideopro/images/pvplvd_preview.jpg)|
+|![SolarSys](images/pvplsolsys_preview.jpg)|![VHS](images/pvplvd_preview.jpg)|
