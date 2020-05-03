@@ -14,17 +14,16 @@ While the [UserManual](UserManual) describes issues of the usual work with _phpV
 There are a few dependencies to consider in order to use _phpVideoPro:_
 
  * a Web server supporting PHP (tested only with Apache)
- * PHP5 (recommended: PHP 5.2+ as loadable module for Apache - which again is the only tested variant) compiled with support for the database to use
- * optional: [IMDBPHP](https://github.com/tboothman/imdbphp) classes installed in the servers PHP `include_path`
- * a database which may be remote or local, supported are MySQL 3.28.32 and higher (recommended: v5+) as well as PostgreSQL 7.1 or higher (starting with v0.9.5, SQLite is an additional option, but not fully tested yet)
+ * PHP (recommended: PHP 7+ as loadable module for Apache - which again is the only tested variant) compiled with support for the database to use
+ * optional: [IMDBPHP](https://github.com/tboothman/imdbphp) classes installed on the same server
+ * a database which may be remote or local, supported are MySQL 5 and higher as well as PostgreSQL 7.1 or higher (starting with v0.9.5, SQLite is an additional option, but not fully tested yet)
 
 Most (if not all) Linux distribution ship this along with their package manager (except for IMDBPHP), so it should be easy to install. On Windows it might be a bit more tricky. To test whether you meet these require
 ments, simply create a test PHP file containing a single line: `<?php phpinfo();?>`, put it into your document root, and call it with your browser. The resulting page will list your PHP configuration and tell you about available capabilities.
 
 #### Installation
 ##### Recommended Installation Path
-The best (and most recommended) way to install _phpVideoPro_ is to use your Linux distributions package manager. There are `*.deb` and `*.rpm` packages available in the [IzzySoft APT repository](https://apt.izzysoft.de/), and you can even include this repository in your APT or YUM configuration (this is described on the webpages there). Doing so, all dependencies will be resolved automatically, and installation is done by a single command (`apt-get install phpvideop
-ro` or `yum install phpvideopro` will perform all necessary steps).
+The best (and most recommended) way to install _phpVideoPro_ is to use your Linux distributions package manager. There are `*.deb` and `*.rpm` packages available in the [IzzySoft APT repository](https://apt.izzysoft.de/), and you can even include this repository in your APT or YUM configuration (this is described on the webpages there). Doing so, all dependencies will be resolved automatically, and installation is done by a single command (`apt-get install phpvideopro` or `yum install phpvideopro` will perform all necessary steps).
 
 If you can neither use `*.deb` nor `*.rpm` packages, you should download the TAR archives (IMDBPHP _and_ phpVideoPro). Having these unpacked, change to the directories created and run `make install` *_after*_ making sure that all dependencies are met.
 
@@ -39,7 +38,7 @@ Using `*.deb`/`*.rpm` packages with the repository moreover will allow you easy 
 If you prefer to do a manual installation, you first need to make sure all [requirements](#requirements) are met. Then:
 
  1. *Unpack the TAR archive* to the directory of your choice. This must either be inside your web servers document root, or linked there (and the web server configured to allow that - `FollowSymLinks` in the Apache options), or set up in your web servers configuration as an _Alias_
- 1. *Rename the `inc/config.sample` file* to `inc/config.inc` and optionally edit it to reflect your structures - which can also be done by the configuration wizard (see below)
+ 1. *Rename the `inc/config.inc.sample` file* to `inc/config.inc` and optionally edit it to reflect your structures - which can also be done by the configuration wizard (see below)
  1. *Start the configuration wizard* by pointing your browser to the `setup/install/index.php` file. This will initialize your configuration, and setup the database. At a later time, you may also want to use the wizard to restore a previously saved backup
  1. *Change the Admin Password* immediately after completing the wizard from its initial value (_video_) to something else, so nobody can access the application with admin privileges but without your consent
  1. *Protect your installation* so no unprivileged user will be able to run the wizard. This can be done by either
@@ -57,7 +56,7 @@ Finally, you may want to install additional templates for the label printing - w
 #### Updating
 Depending on how you performed the installation, updating from a previous version of [wiki:phpVideoPro] can be done in different ways:
 
- * Using your package manager (`apt-get update phpvideopro`, `yum update phpvideopro`
+ * Using your package manager (`apt-get update && apt-get upgrade`, `yum update`)
  * using the `Makefile` (`make install`)
  * manually copying the files from the Tar archive
 
@@ -263,7 +262,7 @@ The IMDB settings only have an effect if the IMDB API is installed along. The "U
 |-----------|-----------|--------|
 |*IMDB Site*|There are a couple of localized IMDB Sites around, offering the advantage to search for the localized movie title. Chose the best matching one here.|Yes|
 |*Alternative IMDB Site*|Disadvantage of the localized sites is they only localized the interface (not the content), which makes it hard to parse by the API. The added value of teaching the API all those localizations does not at all correspond to the work needed for that - so the API instead requires an English site for this, which is to be specified here.|Yes|
-|*MoviePilot Site to use*|[MoviePilot](http://www.moviepilot.com/) offers an alternative to the [IMDB](https://www.imdb.com/) sites mentioned above, with two big advantages: a well supported API to its data, and content only bound by the [Creative Commons](http://en.wikipedia.de/wiki/Creative_Commons) license. Using it instead of IMDB keeps you free from eventual licensing trouble - but you can also use it in conjunction with it, as will be shown below. Content is served in multiple languages - by chosing a site here, you decide for its language. Access to the Moviepilot API requires the second generation of IMDBPHP to be available in your servers PHP `include_path`. **NOTE:** Support for MoviePilot is gone as access is no longer granted.|Yes|
+|*MoviePilot Site to use*|[MoviePilot](http://www.moviepilot.com/) offers an alternative to the [IMDB](https://www.imdb.com/) sites mentioned above, with two big advantages: a well supported API to its data, and content only bound by the [Creative Commons](http://en.wikipedia.de/wiki/Creative_Commons) license. Using it instead of IMDB keeps you free from eventual licensing trouble - but you can also use it in conjunction with it, as will be shown below. Content is served in multiple languages - by chosing a site here, you decide for its language. Access to the Moviepilot API requires the second generation of IMDBPHP to be available on your server. **NOTE:** Support for MoviePilot is gone as access is no longer granted.|Yes|
 |*Fallback for content missing at MoviePilot*|As the site and its service is much younger, it cannot (yet) compete with the amount of data served at the IMDB. This not only concerns the amount of movies, but also available fields. The former issue will be discussed below - but for the latter the API allows you to complement those data from the IMDB. However, it's fully up to you if and to what degree you want this done: switch it off completely with the `NO_ACCESS` level, limit it to "uncritical" data (such as parental guide ages) using `BASIC_ACCESS` - or even get as much as possible with `FULL_ACCESS`.|Yes|
 |*MoviePilot API-key*|Using the Moviepilot API requires an API key, which can be specified in the IMDBPHP2 config or here. If defined in both places, the latter has precedence. A key can be ordered free at charge from api(at)moviepilot(dot)de - and its purpose is not to collect user data, but to protect the servers from apps going nuts (and in case inform their owners).|No|
 |*Which movie site to use*|With IMDB being most complete (but having possible copyright threads), and Moviepilot serving CC content (but not being that complete) - you've got the choice. Either you decide for one of them - or you combine both. In the latter case, _phpVideoPro_ first tries to get movie information from Moviepilot - and then adds up information from IMDB. Other than with above mentioned fallback, if a movie is not listed at Moviepilot you will at get all information from IMDB (if it was found there).|Yes|
