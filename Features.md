@@ -1,8 +1,8 @@
  * as _phpVideoPro_ is a **web application,** you will have your data available anywhere at any time, provided you have Internet access and the server you installed _phpVideoPro_ on is accessible.
  * _phpVideoPro_ **stores information about your movie media** - such as media type, free space, where the medium is stored
  * _phpVideoPro_ can **store details on your movies** - such as staff members, runtime, sound type (Stereo, Dolby 5.1, etc.), categories and description
- * _phpVideoPro_ can automatically retrieve this information from the IMDB sites to minimize manual input required
- * _phpVideoPro_ can **create labels** for your VHS tapes, VideoCDs and DVDs
+ * _phpVideoPro_ can automatically retrieve this information from the IMDB sites to minimize manual input required (requires [IMDBPHP](https://github.com/tboothman/IMDBPHP) to be installed on the same server)
+ * _phpVideoPro_ can **create labels** for your VHS tapes, VideoCDs, DVDs and Blu-rays
  * the label system (using Postscript) supports [LabelPacks](LabelPacks), i.e. sets of templates
  * the entire application is **template driven** and thus can be customized without having to access the code
  * a powerful **search system** lets you find your movies easily
