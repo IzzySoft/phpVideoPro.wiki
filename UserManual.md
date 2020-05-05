@@ -18,9 +18,9 @@ In the _Edit_ menu you find an item called _Preferences_ - which is where you de
 
 Detailed help for the settings and options available you will always find when clicking the help icon on the right hand side of the corresponding section header.
 
-[![User Preferences](https://i.imgur.com/Fwb77VZm.png)](https://i.imgur.com/Fwb77VZ.png)
-![Record Permissions](https://i.imgur.com/W4GUFXJ.png)
-![Account Data](https://i.imgur.com/80Hfsjz.png)  
+[<img src='images/user_config.png' width='230' alt='User Preferences'>](images/user_config.png)
+[<img src='https://i.imgur.com/W4GUFXJ.png' width='230' alt='Record Permissions'>](https://i.imgur.com/W4GUFXJ.png)
+[<img src='https://i.imgur.com/80Hfsjz.png' width='230' alt='Account Data'>](https://i.imgur.com/80Hfsjz.png)  
 <sup>User preferences, Record permissions, Account data</sup>
 
 #### Permissions on your Records
@@ -54,8 +54,8 @@ Once the dialog is closed, a screen is loaded similar to the one in the screensh
 
 ##### Using the MDB
 [![IMDB Search](https://i.imgur.com/6XByU09m.png)](https://i.imgur.com/6XByU09.png)
-[![IMDB Search Results](https://i.imgur.com/OHe0tVBm.png)](https://i.imgur.com/OHe0tVB.png)
-[![IMDB Search Result Details](https://i.imgur.com/i8jvQiFm.png)](https://i.imgur.com/i8jvQiF.png)  
+[<img src='images/imdb_searchresults.png' width='220' alt='IMDB Search Results'>](images/imdb_searchresults.png)
+[<img src='images/mdb_searchresultdetails.png' width='220' alt='IMDB Search Result Details'>](images/mdb_searchresultdetails.png)  
 <sup>IMDB Search, Search result and Search result details (click images for larger variants)</sup>
 
 Clicking the _IMDB_ icon next to the title field will open the MDB search window (see screenshot), which will help you locating the required entry. If you already know the IMDBID of the movie, you can enter it in the corresponding field, hit the corresponding _Submit_ button, and directly come to the details page. But usually you don't know the IMDBID in advance, so you will enter the movie name (or a part of it) into the title field, select whether it is an episode or a movie, and hit the other _Submit_ button.
@@ -102,7 +102,7 @@ So what lists you can generate? First there are the media lists either sorted by
 
 
 ### Filter
-[![Filtering movies](https://i.imgur.com/a5e3EAqm.png)](https://i.imgur.com/a5e3EAq.png)
+[<img src='images/filter_movies.png' width='350' alt='Filtering movies'>](images/filter_movies.png)
 
 Using filter is an easy way to limit [lists](#lists) to only display content of interest. Given relatively global criteria (in opposition to relatively precise criteria using the [MovieSearch](#moviesearch)), you can use it to e.g. suppress things you don't want to have in the lists generally when browsing - e.g. "switch off" all your old VHS tapes, or only list your favorite categories by default. As with the [MovieSearch](./UserManual/MovieSearch), selecting multiple criteria will result in only those movies being shown in the list that match all of them. However, no movie record will be skipped using the forward/backward buttons in the detail view.
 
@@ -112,7 +112,7 @@ There are two corresponding entries in the _Filter_ menu: _Unset Filter_ will re
 ### MovieSearch
 So your friends are there, and you want to watch a movie. You are known to have a good selection of titles at home, and a well equipped home theater - that's why everybody is here. But which movie you want to watch? Finding the right one is easy with _phpVideoPro!_
 
-[![Search for a movie in your database](https://i.imgur.com/q3Qku35m.png)](https://i.imgur.com/q3Qku35.png)  
+[<img src='images/movie_search.png' width='350' alt='Search for a movie in your database'>](images/movie_search.png)  
 <sup>Search for a movie in your database</sup>
 
 Just click on the search icon in the title bar (or select _MovieSearch_ from the _Edit_ menu) will open the search page - and you have plenty of options. If you already know what movie you want to watch, but don't remember on what medium it is - simply enter the name in the title field. Or you don't know yet - but you know the genre, say you want to watch an action movie: Check the categories you want to list movies for. Or enter your favorite actor or director in the staff field (and select whether you are looking for an actor, director or what). You even can give a range of ratings, or limit the search to a specified media type and/or language. Specifying multiple items will combine them and search for movies matching all the criteria specified.
