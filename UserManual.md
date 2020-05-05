@@ -53,7 +53,7 @@ vie on the same medium you would manually specify the number presented in the di
 Once the dialog is closed, a screen is loaded similar to the one in the screenshot. Here you can specify the details you wish to keep along. You can do so manually - or let _phpVideoPro_ retrieve the data from the IMDB servers:
 
 ##### Using the MDB
-[<img src='//i.imgur.com/6XByU09m.png' width='220' alt='IMDB Search'>](https://i.imgur.com/6XByU09.png)
+[<img src='https://i.imgur.com/6XByU09m.png' width='220' alt='IMDB Search'>](https://i.imgur.com/6XByU09.png)
 [<img src='images/imdb_searchresults.png' width='220' alt='IMDB Search Results'>](images/imdb_searchresults.png)
 [<img src='images/mdb_searchresultdetails.png' width='220' alt='IMDB Search Result Details'>](images/mdb_searchresultdetails.png)  
 <sup>IMDB Search, Search result and Search result details (click images for larger variants)</sup>
