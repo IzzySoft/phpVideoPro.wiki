@@ -5,7 +5,7 @@ This little manual will show some examples on how you can customize _phpVideoPro
  * [Localizing](#localizing): how to localize phpVideoPro (let it talk to you in your native language)
 
 ### CreateLabelTemplates
-As you probably already learned in the UserManual, [wiki:phpVideoPro] uses templates also to create labels for your media. We already described there that two different label engines are built into phpVideoPro. Since they differ a lot, they cannot share their templates: Those created for one system cannot be used by the other.
+As you probably already learned in the UserManual, *phpVideoPro* uses templates also to create labels for your media. We already described there that two different label engines are built into phpVideoPro. Since they differ a lot, they cannot share their templates: Those created for one system cannot be used by the other.
 
 Few templates are already shipped with the application, some more can be downloaded and installed via the application itself (as described in the AdminManual). But still it could be that you either don't find anything you like (there's no accounting for taste), or for other reasons need some other, special templates. So this article describes how to create them.
 
